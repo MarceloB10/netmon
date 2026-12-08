@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111214">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Home Network">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="stylesheet" href="/style.css">
+<title>Home Network</title>
+</head>
+<body>
+<div class="viz-root">
+  <header class="top">
+    <div>
+      <h1>Home Network</h1>
+      <p class="sub" id="updated">Connecting…</p>
+    </div>
+    <div class="status" id="status" role="status" aria-live="polite">
+      <span class="status-icon" aria-hidden="true">…</span><span class="status-label">Loading</span>
+    </div>
+  </header>
+
+  <div class="banner" id="outage" hidden></div>
+
+  <section aria-labelledby="h-diag">
+    <h2 id="h-diag">Summary</h2>
+    <div class="card summary">
+      <div class="grade" id="grade" title="Connection grade: the worst of packet loss, latency, jitter, latency under load and outages">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle class="grade-track" cx="32" cy="32" r="28"/><circle class="grade-arc" id="grade-arc" cx="32" cy="32" r="28"/></svg>
+        <span id="grade-letter">?</span>
+      </div>
+      <div>
+        <ul class="diag" id="diag"><li class="info"><span class="ev-icon" aria-hidden="true">i</span><span>Analyzing…</span></li></ul>
+        <p class="hint" id="grade-why"></p>
+        <div class="trend" id="trend"></div>
+        <div class="chips" id="chips"></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-path">
+    <h2 id="h-path">Path to the internet</h2>
+    <div class="card path-wrap"><div class="path" id="path"></div>
+      <p class="hint">Each bar shows the last 5 min of that hop, one segment every 15 s.</p></div>
+  </section>
+
+  <section aria-labelledby="h-now">
+    <h2 id="h-now">Now</h2>
+    <div class="now">
+      <div class="card hero">
+        <div class="label">Download</div>
+        <div class="hero-value"><span id="rx">–</span><span class="unit">Mbps</span></div>
+        <div class="meter" aria-hidden="true"><div class="meter-fill" id="rx-meter"></div></div>
+        <div class="hint" id="rx-hint">Current internet use across the home</div>
+      </div>
+      <div class="tiles">
+        <div class="card tile"><div class="label">Upload</div><div class="value"><span id="tx">–</span> <small>Mbps</small></div><div class="hint">Current use across the home</div></div>
+        <div class="card tile"><div class="label">Last speed test</div><div class="value" id="st-last">–</div><div class="hint" id="st-hint">Run from the Mac app</div></div>
+        <div class="card tile"><div class="label">Data today</div><div class="value" id="today">–</div><div class="hint" id="today-split"></div></div>
+        <div class="card tile"><div class="label">Data this month</div><div class="value" id="month">–</div><div class="hint" id="month-split"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-hist">
+    <h2 id="h-hist">History</h2>
+    <div class="filters" role="group" aria-label="Time range" id="ranges">
+      <button data-range="live" aria-pressed="true">15 min</button>
+      <button data-range="6h" aria-pressed="false">6 h</button>
+      <button data-range="24h" aria-pressed="false">24 h</button>
+      <button data-range="7d" aria-pressed="false">7 days</button>
+      <button data-range="30d" aria-pressed="false">30 days</button>
+      <button data-range="365d" aria-pressed="false">1 year</button>
+    </div>
+    <div class="card chart-card">
+      <h3>Speed <span class="muted">Mbps</span></h3>
+      <p class="sub" id="speed-sub">Average per interval; the peak is in the details.</p>
+      <div class="chart" id="chart-speed"></div>
+      <details><summary>Show table</summary><div class="table-wrap" id="table-speed"></div></details>
+    </div>
+    <div class="lat-grid" id="lat-grid"></div>
+    <div class="card chart-card">
+      <details><summary>Show latency table</summary><div class="table-wrap" id="table-latency"></div></details>
+    </div>
+    <div class="card chart-card">
+      <h3>Packet loss to the internet <span class="muted">%</span></h3>
+      <div class="chart short" id="chart-loss"></div>
+      <details><summary>Show table</summary><div class="table-wrap" id="table-loss"></div></details>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-svc">
+    <h2 id="h-svc">Sites</h2>
+    <div class="card">
+      <p class="sub">The sites you use most, pinged from the Raspberry Pi every 5 s: last 15 min and 24 h average. It measures latency to the site, not video or call quality.</p>
+      <ul class="svc" id="services"></ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-usage">
+    <h2 id="h-usage">Data per day</h2>
+    <div class="card chart-card">
+      <h3>Last 30 days <span class="muted">GB</span></h3>
+      <div class="chart" id="chart-usage"></div>
+      <details><summary>Show table</summary><div class="table-wrap" id="table-usage"></div></details>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-tests">
+    <h2 id="h-tests">Speed tests</h2>
+    <div class="card">
+      <p class="sub">From the Mac app using macOS networkQuality: on demand, or every 12 h when the network is quiet. "Under load" is how much latency rises while the link is saturated (bufferbloat). Each test uses about 0.8 GB.</p>
+      <div class="table-wrap" id="table-tests"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-devices">
+    <h2 id="h-devices">Devices</h2>
+    <div class="card">
+      <p class="sub">Tap a name to change it. No per-device usage: most routers don't expose it reliably and the Raspberry Pi is not in the traffic path.</p>
+      <div class="table-wrap"><table class="devices" id="devices"><thead><tr>
+        <th>Status</th><th>Name</th><th>Vendor</th><th class="num">IP</th><th>MAC</th><th>Last seen</th>
+      </tr></thead><tbody></tbody></table></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-sec">
+    <h2 id="h-sec">Security</h2>
+    <div class="card">
+      <p class="sub">The Raspberry Pi is not in the traffic path: it cannot see which sites each device visits or how much it downloads. It watches what is visible on the network and alerts your phone (via ntfy) if something changes.</p>
+      <ul class="sec-checks" id="sec-checks"></ul>
+      <h3 class="sec-h">Ports open to the internet <span class="muted">UPnP</span></h3>
+      <p class="sub">Ports that devices opened on the router by themselves to accept connections from the internet. You get an alert when a new one appears.</p>
+      <div class="table-wrap" id="table-upnp"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-events">
+    <h2 id="h-events">Events</h2>
+    <div class="card"><ul class="events" id="events"></ul></div>
+  </section>
+
+  <footer class="foot" id="foot"></footer>
+  <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

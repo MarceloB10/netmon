@@ -1,0 +1,12 @@
+{
+  "name": "Home Network",
+  "short_name": "Network",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f9f9f9",
+  "theme_color": "#257de0",
+  "icons": [
+    {"src": "/icon.svg", "sizes": "any", "type": "image/svg+xml"},
+    {"src": "/icon-180.png", "sizes": "180x180", "type": "image/png"}
+  ]
+}

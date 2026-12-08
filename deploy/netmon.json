@@ -1,0 +1,8 @@
+{
+  "iface": "eth0",
+  "gateway": "192.168.1.1",
+  "plan_down_mbps": 600,
+  "db": "/var/lib/netmon/netmon.db",
+  "static_dir": "/opt/netmon/static",
+  "http_port": 80
+}
