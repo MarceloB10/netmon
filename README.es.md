@@ -2,6 +2,8 @@
 
 [English](README.md) · **Español**
 
+![netmon: latencia por tramo, de la Mac al router, al proveedor y a internet](docs/banner.png)
+
 Un monitor de la red de casa que corre en una Raspberry Pi, con una app para la barra de menú de macOS. Te dice si una conexión lenta es culpa del Wi-Fi, del router o del proveedor, y vigila la red local contra algunos ataques comunes.
 
 El servicio de la Pi es un solo archivo de Python que usa únicamente la biblioteca estándar.

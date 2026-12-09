@@ -490,7 +490,7 @@ struct SpeedCard: View {
                     big(t.dl_bps, "arrow.down", Palette.down, "download")
                     big(t.ul_bps, "arrow.up", Palette.up, "upload")
                     VStack(alignment: .leading, spacing: 2) {
-                        Text(t.extra.map { "+" + Fmt.ms($0) } ?? "–")
+                        Text(Fmt.delta(t.extra))
                             .font(.system(size: 19, weight: .semibold).monospacedDigit())
                             .foregroundStyle(extraHealth(t.extra).color)
                         Text("extra latency under load").font(.system(size: 10)).foregroundStyle(.secondary)
@@ -524,7 +524,7 @@ struct SpeedCard: View {
                             Text(when(t.ts)).frame(width: 92, alignment: .leading)
                             Text("↓ " + Fmt.rateText(t.dl_bps)).frame(width: 86, alignment: .leading)
                             Text("↑ " + Fmt.rateText(t.ul_bps)).frame(width: 86, alignment: .leading)
-                            Text(t.extra.map { "+" + Fmt.ms($0) + " under load" } ?? "")
+                            Text(t.extra.map { Fmt.delta($0) + " under load" } ?? "")
                         }
                         .font(.system(size: 11).monospacedDigit())
                         .foregroundStyle(.secondary)

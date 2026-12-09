@@ -51,6 +51,11 @@ enum Fmt {
         guard let v, v.isFinite else { return "–" }
         return num(v, v < 10 ? 1 : 0) + " ms"
     }
+    /// Signed change, e.g. "+352 ms" or "−8.4 ms".
+    static func delta(_ v: Double?) -> String {
+        guard let v, v.isFinite else { return "–" }
+        return (v < 0 ? "−" : "+") + ms(abs(v))
+    }
     static func pct(_ v: Double?) -> String { v.map { num($0, $0 < 10 && $0 > 0 ? 1 : 0) + "%" } ?? "–" }
     static func bytes(_ b: Double) -> String { b >= 1e9 ? num(b / 1e9, 1) + " GB" : num(b / 1e6, 0) + " MB" }
     static func time(_ t: Double, seconds: Bool = false) -> String {

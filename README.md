@@ -2,6 +2,8 @@
 
 **English** · [Español](README.es.md)
 
+![netmon: latency per segment, Mac to router to ISP to internet](docs/banner.png)
+
 A home network monitor that runs on a Raspberry Pi, plus a macOS menu bar app. It tells you whether a slow connection is your Wi-Fi, your router or your ISP, and it watches the LAN for a few common attacks.
 
 The Pi service is a single Python file with no dependencies beyond the standard library.
